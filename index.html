@@ -98,9 +98,24 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.08;font-weight:600;letter-spacin
 .plat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:-4px}
 .plat span.p{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}
 .plat svg{width:20px;height:20px;flex:none}
-.bio{margin-top:26px;max-width:70ch;color:var(--soft);font-size:14.5px;line-height:1.75}
-.bio p{margin:0 0 12px;white-space:pre-line}
-.bio p:last-of-type{margin-bottom:0}
+/* bio as code */
+.code{margin-top:28px;font-size:14px;line-height:1.75;counter-reset:ln;max-width:100%}
+.cl{position:relative;display:flex;padding-left:38px;min-width:0}
+.cl::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:22px;text-align:right;color:var(--faint);font-size:12px;line-height:inherit;opacity:.8}
+.cl.in1{padding-left:calc(38px + 4ch)}
+.code .cm{color:var(--muted);font-style:italic}
+.code .kw{color:color-mix(in srgb,var(--r2) 85%,var(--ink));font-weight:500}
+.code .fn{color:var(--ink);font-weight:600}
+.code .pk{flex:none;width:var(--kw,8ch);color:color-mix(in srgb,var(--r3) 70%,var(--ink))}
+.code .eq{flex:none;color:var(--faint);white-space:pre}
+.code .sv{min-width:0}
+.code .str{color:var(--ink);font-weight:500}
+.code .str::before,.code .str::after{content:'"';color:var(--faint);font-weight:400}
+.code .pc{color:var(--faint)}
+@media (prefers-reduced-motion:no-preference){.js .cl{animation:ln .45s ease both;animation-delay:calc(var(--i) * 70ms + 200ms)}}
+@keyframes ln{from{opacity:0;transform:translateX(-6px)}}
+@media (max-width:520px){.code{font-size:13px}.cl{padding-left:28px}.cl::before{width:16px;font-size:11px}.cl.in1{padding-left:calc(28px + 2ch)}.code .pk{width:auto;margin-right:0}.cl.prop{flex-wrap:wrap}.code .sv{flex-basis:100%}}
+.editing .code .str::before,.editing .code .str::after{content:none}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;margin-top:30px;border-top:1px solid var(--line)}
 .fact{padding:14px 0;border-bottom:1px solid var(--line);position:relative}
 .fact .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
@@ -338,15 +353,20 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
   "platforms": "Kotlin, Jetpack Compose, KMP, Android, Swift, Flutter, React Native",
   "status": "Open to work",
   "photo": "",
+  "bioNote": "Bios are long and boring, so here's mine as Kotlin.",
   "bio": [
-    "I build consumer mobile apps end to end, from API-driven streaming and subscription products to offline-first tools. I care about the details: clean architecture, fast and stable apps, and minimal, polished UI. For three years I was a core engineer on Muzio Player at Apps10x (100M+ installs), working across its playback engine, billing and stability, and I rebuilt SnapScanner (500K+ users) from a crash-prone codebase.",
-    "I also design, build and run two apps of my own, Ongaku and Kumsing, on Google Play and the App Store. Both are rated above 4 stars, and I keep shipping updates to both."
+    { "k": "role", "v": "SDE-III · Android & mobile · 5+ yrs" },
+    { "k": "builds", "v": "Consumer apps end to end: Android, KMP, Flutter" },
+    { "k": "shipped", "v": "Muzio Player 100M+ · SnapScanner 500K+" },
+    { "k": "ownApps", "v": "Ongaku & Kumsing · 25K+ installs · up to 4.8★" },
+    { "k": "cares", "v": "Clean architecture, fast & stable apps, minimal UI" },
+    { "k": "status", "v": "Open to work · joins immediately" }
   ],
   "facts": [
     { "k": "Experience", "v": "5+ years · Android and mobile" },
     { "k": "Target roles", "v": "SDE-III · Senior Android · Mobile (KMP, Flutter)" },
     { "k": "Domains", "v": "Consumer apps, media and streaming, productivity and AI tools, subscriptions" },
-    { "k": "Scale", "v": "100M+ installs shipped · new builds and legacy rewrites" },
+    { "k": "Scale", "v": "100M+ installs shipped · new builds and app revamps" },
     { "k": "Based in", "v": "Imphal, India · IST (UTC+5:30)" },
     { "k": "Availability", "v": "Immediate · remote, hybrid or relocation" }
   ],
@@ -369,8 +389,8 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
     {
       "name": "SnapScanner", "sub": "Apps10x · AI PDF scanner · formerly ScanIt", "badge": "",
       "logo": "https://play-lh.googleusercontent.com/8hFO2gwvlC2Vn9ZJ0-v9ImFmRiNA7TNfmvzQc-E7Xemf731Af5cT7edxxQ_QUzQl2tQXLRZtUpi-hwCYkAJfcg=s160-rw",
-      "desc": "AI document scanner and PDF editor. I took it over when it was crash-prone with no architecture, and rebuilt it with one other engineer into a stable, production-grade app.",
-      "highlights": "Re-architected to Clean Architecture and MVVM with Hilt and Coroutines, splitting camera capture, image processing and PDF export into separate layers\nCameraX capture pipeline feeding smart border detection, crop and AI filters\nWorked on the core editor system: moved bitmap processing and rendering off the main thread for faster edits, added new editing features and redesigned the UI\nIntegrated Google Play Billing for the premium tier",
+      "desc": "AI document scanner and PDF editor. I worked on reworking and revamping the app with one other engineer, taking it from a crash-prone codebase to a stable, production-grade app.",
+      "highlights": "Reworked the codebase towards Clean Architecture and MVVM with Hilt and Coroutines, splitting camera capture, image processing and PDF export into separate layers\nCameraX capture pipeline feeding smart border detection, crop and AI filters\nWorked on the core editor system: moved bitmap processing and rendering off the main thread for faster edits, added new editing features and redesigned the UI\nIntegrated Google Play Billing for the premium tier",
       "stat": "500K+", "statLabel": "users", "rating": "4.5",
       "tags": "Kotlin, CameraX, Clean Architecture, MVVM, Hilt, Coroutines, Image processing, OCR, PDF, Play Billing",
       "url": "https://play.google.com/store/apps/details?id=com.apps10x.scannerapp", "site": ""
@@ -416,12 +436,12 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
   ],
   "timeline": [
     { "when": "2025 – now", "company": "Kangla Labs", "role": "Independent developer · own app studio", "where": "Imphal · full time since Jun 2026", "desc": "Building, publishing and maintaining my own apps on Google Play and the App Store.", "apps": [ { "name": "Ongaku", "stat": "10K+ · 4.2★" }, { "name": "Kumsing", "stat": "10K+ · 4.8★" } ] },
-    { "when": "Feb 2022 – Jun 2026", "company": "Apps10x", "role": "Android Developer", "where": "Bangalore · 4 years 5 months", "desc": "Product studio with 100M+ users across its apps. Core engineer on Muzio Player and rebuilt SnapScanner.", "apps": [ { "name": "Muzio Player", "stat": "100M+ installs" }, { "name": "SnapScanner", "stat": "500K+ users" } ] },
+    { "when": "Feb 2022 – Jun 2026", "company": "Apps10x", "role": "Android Developer", "where": "Bangalore · 4 years 5 months", "desc": "Product studio with 100M+ users across its apps. Core engineer on Muzio Player; worked on revamping SnapScanner.", "apps": [ { "name": "Muzio Player", "stat": "100M+ installs" }, { "name": "SnapScanner", "stat": "500K+ users" } ] },
     { "when": "Jan 2021 – Dec 2021", "company": "Lufytech IT Solutions", "role": "Android Developer", "where": "Manipur · 1 year", "desc": "Sole Android engineer on Tantha.", "apps": [ { "name": "Tantha", "stat": "5K+ downloads" } ] },
     { "when": "2016 – 2020", "company": "JSS Science and Technology University", "role": "B.E. Computer Science · CGPA 7.65", "where": "Mysuru", "desc": "", "apps": [] }
   ],
   "skills": [
-    { "group": "Strengths", "items": "End-to-end app ownership, New builds and legacy rewrites, Pixel-perfect minimal UI, Performance and stability, Product thinking, Shipping and monetisation" },
+    { "group": "Strengths", "items": "End-to-end app ownership, New builds and app revamps, Pixel-perfect minimal UI, Performance and stability, Product thinking, Shipping and monetisation" },
     { "group": "Languages", "items": "Kotlin, Java, Dart, Swift, Python, SQL" },
     { "group": "Android & Jetpack", "items": "Jetpack Compose, Android SDK, Coroutines, Flow, ViewModel, Navigation, Room, DataStore, WorkManager, Paging 3, Material 3, App widgets" },
     { "group": "Cross-platform", "items": "Kotlin Multiplatform, Compose Multiplatform, Flutter, React Native, SwiftUI" },
@@ -454,7 +474,7 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
 var TEMPLATE = "<!doctype html>\n" + document.documentElement.outerHTML.replace(/^<html([^>]*?)\sdata-theme="[^"]*"/, "<html$1");
 var ORIGINAL = JSON.parse(document.getElementById("site-data").textContent);
 var EDIT = /[?&]edit\b/.test(location.search) || location.hash === "#edit";
-var DRAFT_KEY = "pf-draft-v3";
+var DRAFT_KEY = "pf-draft-v4";
 var REDUCE = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 var data = clone(ORIGINAL);
 if (EDIT) { try { var d = localStorage.getItem(DRAFT_KEY); if (d) data = JSON.parse(d); } catch (e) {} }
@@ -538,6 +558,21 @@ function renderTop(){
     ((data.status || EDIT) ? '<span class="status"><i class="dot" aria-hidden="true"></i>' + T("status", "span", "", "Availability") + "</span>" : "<span></span>");
 }
 
+function bioHtml(){
+  var b = data.bio || [], n = 0;
+  var kw = b.reduce(function(m, x){ return Math.max(m, String(x.k || "").length); }, 4);
+  var id = String(data.name || "me").split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9_]/g, "") || "me";
+  function line(cls, inner){ return '<div class="cl' + (cls ? " " + cls : "") + '" style="--i:' + (n++) + '">' + inner + "</div>"; }
+  return '<div class="code" role="group" aria-label="About me" style="--kw:' + (kw + 1) + 'ch">' +
+    ((data.bioNote || EDIT) ? line("", '<span class="cm">// ' + T("bioNote", "span", "", "a short note") + "</span>") : "") +
+    line("", '<span class="kw">val</span>&nbsp;' + esc(id) + '&nbsp;=&nbsp;<span class="fn">Engineer</span><span class="pc">(</span>') +
+    b.map(function(_, i){
+      return line("in1 prop", T("bio." + i + ".k", "span", "pk", "key") + '<span class="eq"> = </span>' + '<span class="sv">' + T("bio." + i + ".v", "span", "str", "value") + (i < b.length - 1 ? '<span class="pc">,</span>' : "") + "</span>" + rm("bio." + i, true));
+    }).join("") +
+    line("", '<span class="pc">)</span>') +
+    "</div>" + add("bio", "line");
+}
+
 function renderHero(){
   var photo = data.photo
     ? '<img src="' + esc(data.photo) + '" alt="Photo of ' + esc(data.name) + '" width="80" height="80">'
@@ -557,7 +592,7 @@ function renderHero(){
   var html =
     '<div class="id">' + avatar + "<div>" + T("name", "h1", "", "Your name") + T("title", "p", "title", "Title") + "</div></div>" +
     stack + plats +
-    '<div class="bio">' + (data.bio || []).map(function(_, i){ return "<p>" + T("bio." + i, "span", "", "Paragraph", true) + rm("bio." + i, true) + "</p>"; }).join("") + add("bio", "paragraph") + "</div>" +
+    bioHtml() +
     '<div class="facts">' + (data.facts || []).map(function(_, i){
       return '<div class="fact">' + T("facts." + i + ".k", "div", "k", "Label") + T("facts." + i + ".v", "div", "v", "Value") + rm("facts." + i) + "</div>";
     }).join("") + "</div>" + add("facts", "fact") +
@@ -777,7 +812,7 @@ function blank(path){
   var k = path.split(".").pop();
   var app = { name: "New app", sub: "", badge: "", logo: "", desc: "", highlights: "", stat: "", statLabel: "", rating: "", tags: "", url: "", site: "" };
   return ({
-    bio: "",
+    bio: { k: "key", v: "" },
     facts: { k: "Label", v: "" },
     totals: { n: "", l: "" },
     work: app, apps: app,
