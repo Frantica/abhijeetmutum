@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Abhijeet Mutum · Senior Android Engineer</title>
-<meta name="description" content="Senior Android engineer. Kotlin, KMP, Jetpack Compose, MVVM, Flutter. Muzio Player (100M+ installs), ScanIt, and my own apps Ongaku and Kumsing.">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="Senior Android engineer. Kotlin, KMP, Jetpack Compose, MVVM, Flutter. Muzio Player (100M+ installs), SnapScanner, and my own apps Ongaku and Kumsing.">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
@@ -22,11 +22,6 @@
   --mono:"Geist Mono",ui-monospace,"SF Mono",Consolas,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --page:#09090b; --sheet:#111114; --hover:#17171b; --ink:#f1f1f3; --soft:#c9c9cf; --muted:#8d8d96; --faint:#5d5d66; --line:#202026; --line-2:#2b2b32;
-  --live:#4ade80; --focus:#7aa2ff; --star:#f5c044;
-  --g1:rgba(255,120,80,.16); --g2:rgba(110,120,255,.20); --g3:rgba(40,190,160,.12); --g4:rgba(255,190,90,.08);
-  --shadow:0 1px 1px rgba(0,0,0,.4),0 30px 80px -30px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --page:#09090b; --sheet:#111114; --hover:#17171b; --ink:#f1f1f3; --soft:#c9c9cf; --muted:#8d8d96; --faint:#5d5d66; --line:#202026; --line-2:#2b2b32;
   --live:#4ade80; --focus:#7aa2ff; --star:#f5c044;
@@ -66,7 +61,6 @@ button{font:inherit;color:inherit}
 .icon-btn svg{width:16px;height:16px}
 .theme-dark{display:none}
 :root[data-theme="dark"] .theme-dark{display:block} :root[data-theme="dark"] .theme-light{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-dark{display:block}:root:not([data-theme="light"]) .theme-light{display:none}}
 .brand .short{display:none}
 @media (max-width:600px){.brand .full{display:none}.brand .short{display:inline}.nav{padding-left:14px}.links a{padding:6px 7px;font-size:13px}}
 
@@ -131,7 +125,6 @@ section.block{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:52px
 .item:last-child{border-bottom:0;padding-bottom:0}
 .logo{position:relative;width:52px;height:52px;border-radius:13px;overflow:hidden;display:grid;place-items:center;font-weight:600;font-size:19px;background:hsl(var(--h) 30% 93%);color:hsl(var(--h) 35% 32%);box-shadow:inset 0 0 0 1px rgba(17,17,19,.06)}
 :root[data-theme="dark"] .logo{background:hsl(var(--h) 16% 17%);color:hsl(var(--h) 40% 78%)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{background:hsl(var(--h) 16% 17%);color:hsl(var(--h) 40% 78%)}}
 .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .item h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.022em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.3}
 .item h3 a{text-decoration:none;display:inline-flex;align-items:center;gap:5px}
@@ -148,10 +141,11 @@ ul.hl li{position:relative;padding-left:18px;font-size:14.5px;color:var(--soft);
 ul.hl li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:1px;background:var(--faint)}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
 .tags span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:6px;background:var(--sheet)}
-.links-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px}
-.links-row a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
-.links-row a:hover{color:var(--ink)}
-.links-row svg{width:12px;height:12px}
+.links-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.store{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s,transform .1s}
+.store:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line-2));background:var(--hover)}
+.store:active{transform:translateY(1px)}
+.store svg{width:17px;height:17px}
 .fig{text-align:right;min-width:92px;padding-top:2px}
 .fig .n{display:block;font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:1.05;font-variant-numeric:tabular-nums}
 .fig .u{display:block;font-size:12px;color:var(--muted);margin-top:3px}
@@ -214,6 +208,27 @@ ul.hl li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;heigh
 .sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:26px 0 30px;border-top:1px dashed var(--line-2);font-size:12.5px;color:var(--muted)}
 .sheet-foot a{text-decoration:none}.sheet-foot a:hover{color:var(--ink)}
 section.block:last-of-type{border-bottom:0}
+
+/* responsive extremes */
+@media (min-width:1440px){
+  body{font-size:15.5px}
+  .sheet,.nav{width:1000px}
+  .sheet{padding:0 72px}
+  section.block{grid-template-columns:190px 1fr;gap:36px}
+}
+@media (min-width:721px) and (max-width:1024px){.sheet{padding:0 40px}}
+@media (max-width:380px){
+  .sheet{width:calc(100% - 16px);padding:0 16px;margin-top:72px}
+  .nav{width:calc(100% - 16px);top:8px;padding:0 4px 0 6px}
+  .brand{display:none}
+  .links a{padding:6px 5px;font-size:12.5px}
+  .id{gap:14px}
+  .avatar{width:60px;height:60px}
+  .total .n{font-size:24px}
+  .total+.total{padding-left:12px}
+  .stack span{font-size:11.5px;padding:4px 9px}
+}
+@media (hover:none){.item h3 a:hover .arrow{transform:none}}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--ink);color:var(--sheet);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
@@ -315,25 +330,25 @@ section.block:last-of-type{border-bottom:0}
 <script id="site-data" type="application/json">
 {
   "name": "Abhijeet Mutum",
-  "title": "Senior Android Engineer",
-  "stack": "Kotlin, KMP, Jetpack Compose, MVVM, Flutter",
+  "title": "Senior Android & Mobile Engineer",
+  "stack": "Kotlin, Jetpack Compose, KMP, Flutter, MVVM, Clean Architecture, REST APIs, Firebase",
   "status": "Open to work",
   "photo": "",
   "bio": [
-    "I build media and offline-first Android apps that hold up at scale. For three years I owned Muzio Player at Apps10x, an offline music player with 100M+ installs, from its playback engine to billing.",
-    "I also build and run two apps of my own, Ongaku and Kumsing. Both are rated above 4 stars on Google Play, and I keep shipping updates to both."
+    "I build consumer mobile apps end to end, from API-driven streaming products to offline-first tools, and I care about the details: clean architecture, smooth performance and minimal, polished UI. For three years I owned Muzio Player at Apps10x (100M+ installs), from its playback engine to billing, and I rebuilt SnapScanner (500K+ users).",
+    "I also design, build and run two apps of my own, Ongaku and Kumsing, on Google Play and the App Store. Both are rated above 4 stars, and I keep shipping updates to both."
   ],
   "facts": [
     { "k": "Experience", "v": "5+ years, Android" },
     { "k": "Based in", "v": "Imphal, India · IST (UTC+5:30)" },
     { "k": "Work mode", "v": "Remote or relocation" },
     { "k": "Notice period", "v": "Immediate" },
-    { "k": "Looking for", "v": "Senior Android, KMP, Mobile" },
-    { "k": "Domains", "v": "Media, audio, offline-first" }
+    { "k": "Looking for", "v": "Senior Android or Mobile (KMP, Flutter)" },
+    { "k": "Built for", "v": "Consumer apps, streaming, productivity, subscriptions" }
   ],
   "totals": [
     { "n": "100M+", "l": "installs on Muzio Player" },
-    { "n": "500K+", "l": "ScanIt users" },
+    { "n": "500K+", "l": "SnapScanner users" },
     { "n": "25K+", "l": "installs on my own apps" },
     { "n": "4.8★", "l": "Kumsing rating, 108 reviews" }
   ],
@@ -348,13 +363,13 @@ section.block:last-of-type{border-bottom:0}
       "url": "https://play.google.com/store/apps/details?id=com.shaiban.audioplayer.mplayer", "site": ""
     },
     {
-      "name": "ScanIt", "sub": "Apps10x · AI document scanner", "badge": "",
-      "logo": "",
-      "desc": "Took over a scanner app that was crash-prone and had no architecture, and rebuilt it with one other engineer into a stable product.",
-      "highlights": "Re-architected to Clean Architecture and MVVM with Hilt and Coroutines, splitting capture, image processing and PDF export into separate layers\nCameraX capture pipeline for fast, consistent document shots\nWorked on the core editor system: faster bitmap processing and rendering off the main thread, new editing features, and a redesigned UI\nIntegrated Google Play Billing for the premium tier",
-      "stat": "500K+", "statLabel": "users", "rating": "",
-      "tags": "Kotlin, CameraX, Clean Architecture, MVVM, Hilt, Coroutines, Image processing, PDF, Play Billing",
-      "url": "", "site": ""
+      "name": "SnapScanner", "sub": "Apps10x · AI PDF scanner · formerly ScanIt", "badge": "",
+      "logo": "https://play-lh.googleusercontent.com/8hFO2gwvlC2Vn9ZJ0-v9ImFmRiNA7TNfmvzQc-E7Xemf731Af5cT7edxxQ_QUzQl2tQXLRZtUpi-hwCYkAJfcg=s160-rw",
+      "desc": "AI document scanner and PDF editor. I took it over when it was crash-prone with no architecture, and rebuilt it with one other engineer into a stable, production-grade app.",
+      "highlights": "Re-architected to Clean Architecture and MVVM with Hilt and Coroutines, splitting camera capture, image processing and PDF export into separate layers\nCameraX capture pipeline feeding smart border detection, crop and AI filters\nWorked on the core editor system: moved bitmap processing and rendering off the main thread for faster edits, added new editing features and redesigned the UI\nIntegrated Google Play Billing for the premium tier",
+      "stat": "500K+", "statLabel": "users", "rating": "4.5",
+      "tags": "Kotlin, CameraX, Clean Architecture, MVVM, Hilt, Coroutines, Image processing, OCR, PDF, Play Billing",
+      "url": "https://play.google.com/store/apps/details?id=com.apps10x.scannerapp", "site": ""
     },
     {
       "name": "Tantha", "sub": "Lufytech · Android · 2021", "badge": "",
@@ -397,19 +412,21 @@ section.block:last-of-type{border-bottom:0}
   ],
   "timeline": [
     { "when": "2025 – now", "title": "Independent developer, Kangla Labs", "where": "Imphal · full time since Jun 2026", "desc": "Building, publishing and maintaining my own apps on Google Play and the App Store.", "apps": [ { "name": "Ongaku", "stat": "10K+ · 4.2★" }, { "name": "Kumsing", "stat": "10K+ · 4.8★" } ] },
-    { "when": "Feb 2022 – Jun 2026", "title": "Android Developer, Apps10x", "where": "Bangalore", "desc": "Product studio with 100M+ users across its apps. Owned Muzio Player end to end and rebuilt ScanIt.", "apps": [ { "name": "Muzio Player", "stat": "100M+ installs" }, { "name": "ScanIt", "stat": "500K+ users" } ] },
+    { "when": "Feb 2022 – Jun 2026", "title": "Android Developer, Apps10x", "where": "Bangalore", "desc": "Product studio with 100M+ users across its apps. Owned Muzio Player end to end and rebuilt SnapScanner.", "apps": [ { "name": "Muzio Player", "stat": "100M+ installs" }, { "name": "SnapScanner", "stat": "500K+ users" } ] },
     { "when": "Jan 2021 – Dec 2021", "title": "Android Developer, Lufytech IT Solutions", "where": "Manipur", "desc": "Sole Android engineer on Tantha.", "apps": [ { "name": "Tantha", "stat": "5K+ downloads" } ] },
     { "when": "2016 – 2020", "title": "B.E. Computer Science", "where": "JSS Science and Technology University, Mysuru", "desc": "CGPA 7.65", "apps": [] }
   ],
   "skills": [
+    { "group": "Strengths", "items": "End-to-end app ownership, Minimal pixel-perfect UI, Performance and stability, Product thinking, Shipping and monetisation" },
     { "group": "Languages", "items": "Kotlin, Java, Dart, Python" },
-    { "group": "Android", "items": "Jetpack Compose, Android SDK, Coroutines, Flow, Room, WorkManager, Material 3" },
-    { "group": "Architecture", "items": "MVVM, Clean Architecture, Multi-module, Dagger Hilt, Design patterns" },
+    { "group": "Android", "items": "Jetpack Compose, Android SDK, Coroutines, Flow, Room, WorkManager, Material 3, Widgets" },
     { "group": "Cross-platform", "items": "Kotlin Multiplatform, Compose Multiplatform, Flutter" },
+    { "group": "Architecture", "items": "MVVM, Clean Architecture, Multi-module, Dagger Hilt, Repository pattern, Design patterns" },
+    { "group": "Networking & cloud", "items": "REST APIs, Retrofit, JSON, Firebase, Firestore, Cloud Messaging, Google Sign-In, Offline sync" },
     { "group": "Media & audio", "items": "FFmpeg, IJKPlayer, ExoPlayer / Media3, MediaSession, Android Auto, Cast SDK, Audio DSP" },
-    { "group": "Camera & imaging", "items": "CameraX, Bitmap processing, PDF" },
-    { "group": "Money & data", "items": "Google Play Billing, AdMob, Firebase, Crashlytics, Retrofit, REST" },
-    { "group": "Tools", "items": "Git, GitHub, Gradle, Play Console, App Store Connect, Claude Code" }
+    { "group": "Camera & imaging", "items": "CameraX, Image processing, OCR, PDF" },
+    { "group": "Monetisation & quality", "items": "Google Play Billing, Subscriptions, AdMob, Crashlytics, ANR and crash triage" },
+    { "group": "Tools", "items": "Git, GitHub, Gradle, Android Studio, Play Console, App Store Connect, Claude Code" }
   ],
   "contact": [
     { "label": "Email", "value": "abhijeetmutum8@gmail.com", "url": "" },
@@ -465,7 +482,18 @@ function hrefFor(item){
   return "";
 }
 function ext(h){ return /^https?:/i.test(h) ? ' target="_blank" rel="noopener noreferrer"' : ""; }
-function siteLabel(u){ if (/apps\.apple\.com/.test(u)) return "App Store"; if (/play\.google\.com/.test(u)) return "Google Play"; if (/github\.com/.test(u)) return "GitHub"; return "Website"; }
+var STORE = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.3 13.3 12l-9.7 9.7a1.5 1.5 0 0 1-.6-1.2V3.5c0-.5.2-.9.6-1.2z"/><path fill="#FBBC04" d="m16.9 8.6-3.6 3.4 3.6 3.4 4-2.3c.9-.5.9-1.7 0-2.2z"/><path fill="#EA4335" d="m3.6 21.7 9.7-9.7 3.6 3.4-11.2 6.4c-.7.4-1.5.4-2.1-.1z"/><path fill="#34A853" d="M3.6 2.3c.6-.5 1.4-.5 2.1-.1l11.2 6.4-3.6 3.4z"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.9.7 1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.5 0 0-2.3-.9-2.2-3.6zM14.2 6.1c.6-.7 1-1.8.9-2.8-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.7-.9 2.7 1 .1 1.9-.5 2.5-1.2z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
+};
+function siteKind(u){
+  if (/apps\.apple\.com/.test(u)) return { label: "the App Store", icon: STORE.apple };
+  if (/play\.google\.com/.test(u)) return { label: "Google Play", icon: STORE.play };
+  if (/github\.com/.test(u)) return { label: "GitHub", icon: STORE.github };
+  return { label: "the web", icon: STORE.web };
+}
 /* logo for an app name, looked up across both app lists so the timeline reuses them */
 function logoFor(name){
   var all = (data.work || []).concat(data.apps || []);
@@ -545,9 +573,10 @@ function itemsHtml(list){
       : (tags.length ? '<div class="tags">' + tags.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "");
     var linkRow = "";
     if (!EDIT && (href || site)) {
-      linkRow = '<div class="links-row">' +
-        (href ? '<a href="' + esc(href) + '"' + ext(href) + ">" + siteLabel(href) + I.ext + "</a>" : "") +
-        (site ? '<a href="' + esc(site) + '"' + ext(site) + ">" + siteLabel(site) + I.ext + "</a>" : "") + "</div>";
+      linkRow = '<div class="links-row">' + [href, site].filter(Boolean).map(function(u){
+        var k = siteKind(u);
+        return '<a class="store" href="' + esc(u) + '"' + ext(u) + ' aria-label="' + esc(p.name) + " on " + k.label + '" title="' + k.label + '">' + k.icon + "</a>";
+      }).join("") + "</div>";
     }
     var rating = p.rating ? '<span class="r">' + I.star + esc(p.rating) + "</span>" : "";
     var fig = EDIT
@@ -692,7 +721,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ rv.observe(el); });
 /* theme */
 document.getElementById("themeBtn").addEventListener("click", function(){
   var root = document.documentElement;
-  var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var cur = root.getAttribute("data-theme") || "light";
   var next = cur === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", next);
   try { localStorage.setItem("pf-theme", next); } catch (e) {}
