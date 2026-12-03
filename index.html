@@ -58,18 +58,19 @@ button{font:inherit;color:inherit}
 .nav-in{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;padding:6px 10px;margin-left:-10px;border-radius:9px;letter-spacing:-.02em}
 .brand .short{display:none}
-.links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;padding:4px;border-radius:13px;background:var(--hover);border:1px solid var(--line)}
 .links::-webkit-scrollbar{display:none}
-.links a{font-size:13px;font-weight:500;color:var(--soft);text-decoration:none;padding:7px 11px;border-radius:9px;white-space:nowrap}
-@media (hover:hover){.links a:hover{color:var(--ink);background:var(--hover)}}
-.links a.on{color:var(--ink);background:var(--hover)}
-.links a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:1.5px;background:var(--ink);border-radius:2px}
+.links a{font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;padding:6px 13px;border-radius:9px;white-space:nowrap}
+@media (hover:hover){.links a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}}
+.links a.on{background:var(--page);box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px var(--line-2)}
+.links a.hire,.links a.hire.on{background:var(--ink);color:var(--page);box-shadow:none;margin-left:4px}
+@media (hover:hover){.links a.hire:hover{background:color-mix(in srgb,var(--ink) 85%,var(--page))}}
 .icon-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;background:none;border-radius:9px;color:var(--soft);cursor:pointer}
 @media (hover:hover){.icon-btn:hover{color:var(--ink);background:var(--hover)}}
 .icon-btn svg{width:16px;height:16px}
 .theme-dark{display:none}
 :root[data-theme="dark"] .theme-dark{display:block} :root[data-theme="dark"] .theme-light{display:none}
-@media (max-width:640px){.brand .full{display:none}.brand .short{display:inline}.links a{padding:7px 8px;font-size:12.5px}.links a.on::after{left:8px;right:8px}}
+@media (max-width:640px){.brand .full{display:none}.brand .short{display:inline}.links a{padding:6px 9px;font-size:12.5px}}
 
 /* ---------- page ---------- */
 main{padding-top:92px}
@@ -224,8 +225,9 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
   .total .n{font-size:22px}
   .total+.total{padding-left:12px}
   .brand{display:none}
-  .links{margin-left:-8px}
-  .links a{padding:7px 6px;font-size:12px}
+  .links{margin-left:0;padding:3px}
+  .links a{padding:6px 6px;font-size:11.5px}
+  .links a.hire{margin-left:2px}
   .stack span{font-size:11.5px}
 }
 
@@ -275,7 +277,7 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
       <a class="tap" href="#apps">Apps</a>
       <a class="tap" href="#career">Career</a>
       <a class="tap" href="#skills">Skills</a>
-      <a class="tap" href="#contact">Contact</a>
+      <a class="tap hire" href="#contact">Contact</a>
     </nav>
     <button class="icon-btn tap" id="themeBtn" type="button" aria-label="Switch colour theme">
       <svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -337,7 +339,7 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
   "status": "Open to work",
   "photo": "",
   "bio": [
-    "I build consumer mobile apps end to end, from API-driven streaming and subscription products to offline-first tools. I care about the details: clean architecture, fast and stable apps, and minimal, polished UI. For three years I owned Muzio Player at Apps10x (100M+ installs), from its playback engine to billing, and I rebuilt SnapScanner (500K+ users) from a crash-prone codebase.",
+    "I build consumer mobile apps end to end, from API-driven streaming and subscription products to offline-first tools. I care about the details: clean architecture, fast and stable apps, and minimal, polished UI. For three years I was a core engineer on Muzio Player at Apps10x (100M+ installs), working across its playback engine, billing and stability, and I rebuilt SnapScanner (500K+ users) from a crash-prone codebase.",
     "I also design, build and run two apps of my own, Ongaku and Kumsing, on Google Play and the App Store. Both are rated above 4 stars, and I keep shipping updates to both."
   ],
   "facts": [
@@ -358,7 +360,7 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
     {
       "name": "Muzio Player", "sub": "Apps10x · Android · 2022–2026", "badge": "",
       "logo": "https://play-lh.googleusercontent.com/hhCpjNCmIqm5-wdP-Xg59QICjZCbCn_OJFSvpwRJjcJOZE0T62_--NhBsbSQcXnJvkqw9NnC72XGUAIlSu25OA=s160-rw",
-      "desc": "Primary Android engineer on one of Google Play's most installed offline music players. I owned it end to end for three years.",
+      "desc": "One of Google Play's most installed offline music players. I was a core Android engineer on the team for three years, working on everything from the playback engine to billing.",
       "highlights": "Rebuilt the core playback engine on FFmpeg and IJKPlayer to decode far more audio formats and compete with the top players on the store\nAndroid Auto, MediaSession and media notification support across Android versions\nLibrary engine that scans and keeps the app's database in sync with Android's MediaStore, tuned for large libraries\nIntegrated Google Play Billing for subscriptions and one-time purchases\nCrash triage on Firebase Crashlytics and stability fixes that lifted the store rating\nA redesign with our design and QA team that was recognised by Google; also shipped the MP4 cutter and social sharing",
       "stat": "100M+", "statLabel": "installs", "rating": "4.3",
       "tags": "Kotlin, FFmpeg, IJKPlayer, MediaSession, Android Auto, MediaStore, Room, Play Billing, Firebase, Hilt, MVVM",
@@ -414,7 +416,7 @@ ul.hl li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
   ],
   "timeline": [
     { "when": "2025 – now", "company": "Kangla Labs", "role": "Independent developer · own app studio", "where": "Imphal · full time since Jun 2026", "desc": "Building, publishing and maintaining my own apps on Google Play and the App Store.", "apps": [ { "name": "Ongaku", "stat": "10K+ · 4.2★" }, { "name": "Kumsing", "stat": "10K+ · 4.8★" } ] },
-    { "when": "Feb 2022 – Jun 2026", "company": "Apps10x", "role": "Android Developer", "where": "Bangalore · 4 years 5 months", "desc": "Product studio with 100M+ users across its apps. Owned Muzio Player end to end and rebuilt SnapScanner.", "apps": [ { "name": "Muzio Player", "stat": "100M+ installs" }, { "name": "SnapScanner", "stat": "500K+ users" } ] },
+    { "when": "Feb 2022 – Jun 2026", "company": "Apps10x", "role": "Android Developer", "where": "Bangalore · 4 years 5 months", "desc": "Product studio with 100M+ users across its apps. Core engineer on Muzio Player and rebuilt SnapScanner.", "apps": [ { "name": "Muzio Player", "stat": "100M+ installs" }, { "name": "SnapScanner", "stat": "500K+ users" } ] },
     { "when": "Jan 2021 – Dec 2021", "company": "Lufytech IT Solutions", "role": "Android Developer", "where": "Manipur · 1 year", "desc": "Sole Android engineer on Tantha.", "apps": [ { "name": "Tantha", "stat": "5K+ downloads" } ] },
     { "when": "2016 – 2020", "company": "JSS Science and Technology University", "role": "B.E. Computer Science · CGPA 7.65", "where": "Mysuru", "desc": "", "apps": [] }
   ],
