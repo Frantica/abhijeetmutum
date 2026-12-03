@@ -34,6 +34,7 @@ body{margin:0;color:var(--ink);background:var(--page);font:400 14.5px/1.7 var(--
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
 ::selection{background:var(--ink);color:var(--page)}
 .wrap{width:min(960px,calc(100% - 48px));margin:0 auto}
 
@@ -821,6 +822,27 @@ function blank(path){
     contact: { label: "Label", value: "", url: "" },
     social: { label: "Site", value: "", url: "" }
   })[k] || (/apps$/.test(path) ? { name: "App", stat: "" } : "");
+}
+
+/* in-page links scroll without adding #section to the address, so a copied link stays clean */
+function cleanUrl(){ if (location.hash && history.replaceState) history.replaceState(null, "", location.pathname + location.search); }
+document.addEventListener("click", function(e){
+  if (e.defaultPrevented && !e.target.closest(".nav")) return;
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+  var id = a.getAttribute("href").slice(1);
+  var target = id ? document.getElementById(id) : null;
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ block: "start" });
+  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
+  cleanUrl();
+});
+if (location.hash) {
+  var landing = document.getElementById(location.hash.slice(1));
+  if (landing) setTimeout(function(){ landing.scrollIntoView({ block: "start" }); cleanUrl(); }, 60);
+  else cleanUrl();
 }
 
 /* top bar: hairline once scrolled, active section */
